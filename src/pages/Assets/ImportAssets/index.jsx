@@ -65,6 +65,8 @@ const ImportAssets = () => {
           const errors = [];
           if (!String(r.name || "").trim()) errors.push(t("asset:name_required"));
           if (!categoryId) errors.push(t("asset:category_required"));
+          const book = parseFloat(r.currentValue) || parseFloat(r.purchaseCost) || 0;
+          if (book <= 0) errors.push(t("asset:opening_book_value"));
           return {
             name: r.name || "",
             categoryId,
@@ -104,11 +106,12 @@ const ImportAssets = () => {
         await dispatch(createAsset({
           name: r.name,
           categoryId: r.categoryId,
+          acquisitionType: "opening",
           serialNumber: r.serialNumber || undefined,
           location: r.location || undefined,
           purchaseDate: r.purchaseDate || undefined,
-          purchaseCost: r.purchaseCost || undefined,
-          currentValue: r.currentValue || undefined,
+          purchaseCost: r.purchaseCost > 0 ? r.purchaseCost : undefined,
+          currentValue: r.currentValue > 0 ? r.currentValue : r.purchaseCost || undefined,
           currency: r.currency,
         })).unwrap();
         successCount += 1;

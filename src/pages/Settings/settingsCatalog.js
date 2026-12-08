@@ -1,4 +1,4 @@
-// Settings fake data — mutable in-memory store
+// Settings — mutable in-memory store (no seeded rows)
 let _settings = {
   company: {
     name:        "Rafeeqi Enterprise",
@@ -24,13 +24,7 @@ let _settings = {
     vatRegistered:    true,
     vatNumber:        "300XXXXXXXXX",
   },
-  taxRates: [
-    { id: "tax1", name: "Standard VAT",   rate: 15,  type: "VAT",        status: "Active",   isDefault: true  },
-    { id: "tax2", name: "Zero Rated",     rate: 0,   type: "VAT",        status: "Active",   isDefault: false },
-    { id: "tax3", name: "Exempt",         rate: 0,   type: "Exempt",     status: "Active",   isDefault: false },
-    { id: "tax4", name: "WHT — Services", rate: 5,   type: "Withholding",status: "Active",   isDefault: false },
-    { id: "tax5", name: "Import Duty",    rate: 5,   type: "Customs",    status: "Inactive", isDefault: false },
-  ],
+  taxRates: [],
   notifications: {
     emailAlerts:       true,
     lowStockAlert:     true,

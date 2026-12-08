@@ -2,12 +2,8 @@ import { calcShiftWorkingHours } from "../Attendance/attendancePolicyStorage";
 
 export { calcShiftWorkingHours };
 
-let _shifts = [
-  { id: "shift-day", name: "General / Day", start: "09:00", end: "18:00", breakMinutes: 60 },
-  { id: "shift-morning", name: "Morning", start: "06:00", end: "14:00", breakMinutes: 30 },
-  { id: "shift-evening", name: "Evening", start: "14:00", end: "22:00", breakMinutes: 30 },
-  { id: "shift-night", name: "Night", start: "22:00", end: "06:00", breakMinutes: 45 },
-].map((s) => ({ ...s, workingHours: calcShiftWorkingHours(s.start, s.end, s.breakMinutes) }));
+// In-memory shift store. Starts empty — no seeded rows.
+let _shifts = [];
 
 export const getShifts = () => [..._shifts];
 

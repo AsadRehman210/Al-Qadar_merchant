@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,7 @@ import Button from "components/Button";
 import FormInput from "components/FormInput";
 import SelectDropdown from "components/SelectDropdown";
 import { SkeletonDetail, SkeletonTable } from "components/Skeleton";
-import { PAYMENT_METHOD_OPTS, isMerchantExpired } from "../merchantFakeData";
+import { PAYMENT_METHOD_OPTS, isMerchantExpired } from "../merchantHelpers";
 import {
   showMerchantById,
   fetchMerchantById,
@@ -28,7 +28,7 @@ import {
   unlockMerchantErp,
   unlockOpeningStockMerchantErp,
 } from "store/slices/merchantSlice";
-import { checkRoleAuth } from "global/helper";
+import { checkRoleAuth, formatImageUrl } from "global/helper";
 import { alqadar_role_ids } from "global/alqadarRoles";
 
 const { view_merchant_management, edit_merchant_management } = alqadar_role_ids;
@@ -49,9 +49,24 @@ const statusColor = (s) => {
 };
 
 const InfoRow = ({ label, value }) => (
+  <div className="flex flex-col sm:flex-row sm:items-start gap-1 py-3 border-b border-slate-100 dark:border-white/10 last:border-0 min-w-0">
+    <span className="text-sm text-slate-500 dark:text-white/50 sm:w-44 shrink-0">{label}</span>
+    <span className="text-sm font-medium text-slate-900 dark:text-white min-w-0 flex-1 break-all">{value || "—"}</span>
+  </div>
+);
+
+const LogoRow = ({ label, src }) => (
   <div className="flex flex-col sm:flex-row sm:items-center gap-1 py-3 border-b border-slate-100 dark:border-white/10 last:border-0">
     <span className="text-sm text-slate-500 dark:text-white/50 sm:w-44 shrink-0">{label}</span>
-    <span className="text-sm font-medium text-slate-900 dark:text-white">{value || "—"}</span>
+    {src ? (
+      <img
+        src={formatImageUrl(src)}
+        alt=""
+        className="h-12 w-12 object-contain rounded-md border border-slate-200 dark:border-white/20 bg-white"
+      />
+    ) : (
+      <span className="text-sm font-medium text-slate-900 dark:text-white">—</span>
+    )}
   </div>
 );
 
@@ -392,6 +407,7 @@ const MerchantDetail = () => {
                 <InfoRow label={t("email")} value={merchant.email} />
                 <InfoRow label={t("phone")} value={merchant.phone} />
                 <InfoRow label={t("category")} value={merchant.businessCategory} />
+                <LogoRow label={t("logo", { defaultValue: "Logo" })} src={merchant.logoUrl} />
                 <ThemeColorRow
                   label={t("theme_color", { defaultValue: "Theme color" })}
                   color={merchant.themeColor}

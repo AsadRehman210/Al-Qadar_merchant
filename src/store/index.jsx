@@ -32,6 +32,7 @@ import announcementSlice from "./slices/announcementSlice";
 import recruitmentSlice from "./slices/recruitmentSlice";
 import onboardingSlice from "./slices/onboardingSlice";
 import offboardingSlice from "./slices/offboardingSlice";
+import performanceSlice from "./slices/performanceSlice";
 import financeSlice from "./slices/financeSlice";
 import assetSlice from "./slices/assetSlice";
 import assetPurchaseSlice from "./slices/assetPurchaseSlice";
@@ -102,6 +103,7 @@ const rootReducer = combineReducers({
   recruitment: recruitmentSlice,
   onboarding: onboardingSlice,
   offboarding: offboardingSlice,
+  performance: performanceSlice,
   finance: financeSlice,
   asset: assetSlice,
   assetPurchase: assetPurchaseSlice,

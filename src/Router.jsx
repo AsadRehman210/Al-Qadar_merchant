@@ -5,7 +5,7 @@ import LoaderContainer from "components/LoaderContainer";
 import LayoutDashboard from "layout/LayoutDashboard";
 import LayoutStatic from "layout/LayoutStatic";
 import { Suspense, lazy, useEffect, useRef } from "react";
-import { Routes, Route, Navigate, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet, useNavigate, useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -140,8 +140,6 @@ const AssetCategoryDetail = lazy(
 );
 const AssetReports = lazy(() => import("pages/Assets/Reports"));
 const ImportAssets = lazy(() => import("pages/Assets/ImportAssets"));
-const AssetRequests = lazy(() => import("pages/Assets/Requests"));
-const AssetAudits = lazy(() => import("pages/Assets/Audits"));
 const AssetPurchases = lazy(() => import("pages/Assets/Purchases"));
 const AddAssetPurchase = lazy(() => import("pages/Assets/Purchases/AddAssetPurchase"));
 const AssetPurchaseDetail = lazy(() => import("pages/Assets/Purchases/AssetPurchaseDetail"));
@@ -224,6 +222,12 @@ const DebitNoteDetail = lazy(() => import("pages/Purchases/DebitNotes/DebitNoteD
 const RequireAuth = () => {
   const token = useSelector(showToken);
   return token ? <Outlet /> : <Navigate to="/" replace />;
+};
+
+// Legacy singular `/designations/detail/:id` → Employees/Departments-style `details`.
+const RedirectDesignationDetails = () => {
+  const { id } = useParams();
+  return <Navigate to={`/designations/details/${id}`} replace />;
 };
 
 function Router() {
@@ -386,8 +390,6 @@ function Router() {
               <Route path="assets/detail/:id" element={<AssetDetail />} />
               <Route path="assets/reports" element={<AssetReports />} />
               <Route path="assets/import" element={<ImportAssets />} />
-              <Route path="assets/requests" element={<AssetRequests />} />
-              <Route path="assets/audits" element={<AssetAudits />} />
               <Route path="assets/purchases" element={<AssetPurchases />} />
               <Route path="assets/purchases/add" element={<AddAssetPurchase />} />
               <Route path="assets/purchases/edit/:id" element={<AddAssetPurchase />} />
@@ -501,7 +503,8 @@ function Router() {
               <Route path="designations" element={<Designations />} />
               <Route path="designations/add" element={<AddDesignation />} />
               <Route path="designations/edit/:id" element={<AddDesignation />} />
-              <Route path="designations/detail/:id" element={<DesignationDetail />} />
+              <Route path="designations/details/:id" element={<DesignationDetail />} />
+              <Route path="designations/detail/:id" element={<RedirectDesignationDetails />} />
               <Route path="employees" element={<Employees />} />
               <Route path="employees/add" element={<AddEmployees />} />
               <Route path="employees/edit/:id" element={<AddEmployees />} />

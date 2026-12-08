@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FiEdit2, FiTrash2, FiClock } from "react-icons/fi";
 import { IoAdd } from "react-icons/io5";
@@ -12,7 +12,7 @@ import {
   updateShift,
   deleteShift,
   calcShiftWorkingHours,
-} from "./shiftsFakeData";
+} from "./shiftsStore";
 
 const ShiftForm = ({ existing, onDone }) => {
   const { t } = useTranslation();

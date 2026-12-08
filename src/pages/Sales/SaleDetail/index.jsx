@@ -123,7 +123,7 @@ const SaleDetail = () => {
               {invoice.convertedFromQuotationId && (
                 <Link
                   to={`/quotation/detail/${invoice.convertedFromQuotationId}`}
-                  className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 hover:bg-purple-200 dark:bg-purple-500/15 dark:text-purple-300 dark:hover:bg-purple-500/25 transition-colors"
+                  className="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700 hover:bg-teal-200 dark:bg-teal-500/15 dark:text-teal-300 dark:hover:bg-teal-500/25 transition-colors"
                 >
                   {t("sales:from_quotation", { defaultValue: "From Quotation" })} {invoice.convertedFromQuoteNumber || ""}
                 </Link>
