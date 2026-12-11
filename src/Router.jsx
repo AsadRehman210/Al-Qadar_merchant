@@ -39,7 +39,6 @@ const AttendancePolicyDetail = lazy(
 const AttendanceDetail = lazy(
   () => import("pages/Attendance/AttendanceDetail"),
 );
-const Shifts = lazy(() => import("pages/Shifts"));
 const Salary = lazy(() => import("pages/Salary"));
 const Loans = lazy(() => import("pages/Loans"));
 const AddLoan = lazy(() => import("pages/Loans/AddLoan"));
@@ -523,6 +522,7 @@ function Router() {
               />
               <Route path="attendance" element={<Attendance />} />
               <Route path="attendance/add" element={<AddAttendance />} />
+              <Route path="attendance/edit/:id" element={<AddAttendance />} />
               <Route
                 path="attendance-policy"
                 element={<AttendancePolicy />}
@@ -543,7 +543,6 @@ function Router() {
                 path="attendance/details/:employeeId"
                 element={<AttendanceDetail />}
               />
-              <Route path="shifts" element={<Shifts />} />
               <Route path="salary" element={<Salary />} />
               <Route path="loans" element={<Loans />} />
               <Route path="loans/add" element={<AddLoan />} />
