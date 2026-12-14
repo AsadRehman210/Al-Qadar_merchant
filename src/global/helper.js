@@ -64,7 +64,6 @@ export const formatNameDropdownData = (field, data) => {
 // the backend's MODULE_PERMISSION_MAP (source/utility/helper/constants/permissions.ts).
 const HREF_VIEW_PERMISSION = {
   "/dashboard": "dashboard.view",
-  "/merchant-management": "merchant-management.view",
   "/reports": "reports.view",
   "/settings": "settings.view",
   "/users": "user.view",
@@ -119,7 +118,6 @@ const HREF_VIEW_PERMISSION = {
   "/finance/bank-reconciliation": "finance-reconciliation.view",
   "/finance/payable": "finance-payable.view",
   "/finance/receivable": "finance-receivable.view",
-  "/finance/payments": "finance-payment.view",
   "/finance/income": "finance-income.view",
   "/finance/expenses": "finance-expense.view",
   "/finance/recoverable-tax": "finance-vat.view",

@@ -54,7 +54,6 @@ const RAIL_GROUPS = [
   { key: "main", sectionTitles: ["MAIN"] },
   { key: "hr", sectionTitles: ["HR Management"] },
   { key: "operations", labelKey: "sidebar_operations", sectionTitles: ["Products & Inventory", "Warehouse", "Clients & Vendors", "Asset Management"] },
-  { key: "admin", sectionTitles: ["Merchants"] },
   { key: "finance", sectionTitles: ["Finance Management"] },
   { key: "reports", sectionTitles: ["Reports"] },
   { key: "access", sectionTitles: ["Access Control"] },

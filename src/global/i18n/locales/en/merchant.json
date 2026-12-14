@@ -67,5 +67,7 @@
   "portal_url": "Portal URL",
   "username_hint": "Merchant uses email as username",
   "linked_admin_view": "Linked Admin",
-  "view_admin": "View Admin"
+  "view_admin": "View Admin",
+  "all_statuses": "All Statuses",
+  "select_country_first": "Select a country first"
 }

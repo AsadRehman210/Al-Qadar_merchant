@@ -26,7 +26,6 @@ export const alqadar_role_ids = {
 
   // Platform
   view_dashboard: "dashboard.view",
-  ...crud("merchant-management"),
   view_reports: "reports.view",
   view_settings: "settings.view",
   edit_settings: "settings.edit",
@@ -69,7 +68,6 @@ export const alqadar_role_ids = {
   ...crud("finance-bank"),
   ...crud("finance-payable"),
   ...crud("finance-receivable"),
-  ...crud("finance-payment"),
   ...crud("finance-income"),
   ...crud("finance-expense"),
   ...crud("finance-vat"),
@@ -262,14 +260,6 @@ export const alqadar_roles = [
       [alqadar_role_ids.status_purchase_debit_note, "Change Debit Note Status", "status_purchase_debit_note"],
     ]),
   ]),
-  section("Merchants", "sidebar_merchants_group", [
-    grp("Merchants", "sidebar_merchants", [
-      [alqadar_role_ids.view_merchant_management, "View Merchants", "view_merchant_management"],
-      [alqadar_role_ids.add_merchant_management, "Add Merchant", "add_merchant_management"],
-      [alqadar_role_ids.edit_merchant_management, "Edit Merchant", "edit_merchant_management"],
-      [alqadar_role_ids.delete_merchant_management, "Delete Merchant", "delete_merchant_management"],
-    ]),
-  ]),
   section("Finance Management", "sidebar_finance_management", [
     grp("Chart of Accounts", "sidebar_finance_coa", crudRows("finance-coa", "Chart of Accounts")),
     grp("Journal Entries", "sidebar_finance_journal", crudRows("finance-journal", "Journal Entry")),
@@ -282,7 +272,6 @@ export const alqadar_roles = [
     grp("Bank & Cash", "sidebar_finance_bank", crudRows("finance-bank", "Bank & Cash")),
     grp("Accounts Payable", "sidebar_finance_ap", crudRows("finance-payable", "Accounts Payable")),
     grp("Accounts Receivable", "sidebar_finance_ar", crudRows("finance-receivable", "Accounts Receivable")),
-    grp("Payments", "sidebar_finance_payments", crudRows("finance-payment", "Payment")),
     grp("Income", "sidebar_finance_income", crudRows("finance-income", "Income")),
     grp("Business Expenses", "sidebar_finance_expenses_module", crudRows("finance-expense", "Business Expense")),
     grp("VAT Config", "sidebar_finance_vat", crudRows("finance-vat", "VAT Config")),

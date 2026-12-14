@@ -67,5 +67,19 @@
   "portal_url": "رابط البوابة",
   "username_hint": "يستخدم التاجر البريد الإلكتروني كاسم مستخدم",
   "linked_admin_view": "المسؤول المرتبط",
-  "view_admin": "عرض المسؤول"
+  "view_admin": "عرض المسؤول",
+  "all_statuses": "جميع الحالات",
+  "select_country": "اختر الدولة",
+  "select_city": "اختر المدينة",
+  "invalid_theme_color": "أدخل لوناً سداسياً صالحاً (مثل #3643AB).",
+  "portal_expiry_locked_hint": "يتغير فقط عبر تسجيل دفعة (تبويب المدفوعات).",
+  "theme_color": "لون السمة",
+  "use_default": "استخدام الافتراضي",
+  "theme_color_hint": "اتركه فارغاً ليرث لون بوابتك (أو الافتراضي للمنصة، {{color}}).",
+  "expiry_after_payment": "يجب أن يكون تاريخ الانتهاء في تاريخ الدفع أو بعده.",
+  "account_unlocked": "تم فتح الحساب بنجاح.",
+  "locked": "مقفل",
+  "locked_hint": "تم قفل هذا الحساب بعد 3 محاولات تسجيل دخول فاشلة.",
+  "unlock_account": "فتح الحساب",
+  "select_country_first": "اختر الدولة أولاً"
 }
