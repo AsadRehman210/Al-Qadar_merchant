@@ -1932,6 +1932,7 @@ export const stockIssueTypeOptions = [
   { id: "Internal Use", title: "Internal Use" },
   { id: "Sample", title: "Sample" },
   { id: "Damage", title: "Damage" },
+  { id: "Expired", title: "Expired" },
   { id: "Other", title: "Other" },
 ];
 
@@ -1974,6 +1975,7 @@ export const quarantineStatusFilterOptions = [
   { id: "Open", title: "product:quarantine_st_open" },
   { id: "Partial", title: "product:quarantine_st_partial" },
   { id: "Consumed", title: "product:quarantine_st_consumed" },
+  { id: "Disposed", title: "product:quarantine_st_disposed" },
 ];
 
 export const productionStatusFilterOptions = [
